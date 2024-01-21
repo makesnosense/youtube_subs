@@ -1,0 +1,74 @@
+{# templates/results.html #}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+
+
+  <title>title</title>
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 10px;
+      align-items: center;
+      }
+
+    .styled-table {
+      margin-left: 5px;
+      margin-right: 5px;
+      margin-top: 10px;
+      border-collapse: collapse;
+      font-size: 0.9em;
+      font-family: sans-serif;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    }
+    .header {
+      text-align: left;
+    }
+
+    .styled-table th,
+    .styled-table td {
+      padding: 8px 8px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .title-td {
+      max-width: 300px;
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+  {% for channel in channels%}
+  <table class="styled-table">
+    <tr class="header">
+      <th>ID</th>
+      <th class="title-td">Title</th>
+      <th>Published At</th>
+      <th>Duration</th>
+    </tr>
+    {% for video in channel %}
+      <tr>
+        <td><a href="https://www.youtube.com/watch?v={{ video.id }}">{{ video.id }}</a></td>
+        <td class="title-td">{{ video['title'] }}</td>
+        <td>{{ video['publishedAt'] }}</td>
+        <td>{{ video['duration']}} min.</td>
+        <!-- <td>{{ video['liveBroadcastContent'] }}</td>
+        <td>{{ video['scheduledStartTime'] }}</td> -->
+      </tr>
+    {% endfor %}
+    
+  </table>
+  {% endfor %}
+</body>
+</html>
