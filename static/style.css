@@ -1,0 +1,136 @@
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  /* display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 10px;
+  align-items: center; */
+  }
+
+.pretty-title {
+  font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+  font-weight: 900;
+  /* background: linear-gradient(135deg, #A8E6CF 0%, #FFD3B6 100%); */
+  background: rgb(2,0,36);
+  background: linear-gradient(130deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 6%, rgba(0,212,255,1) 100%);
+
+
+  -webkit-text-stroke: 1px rgba(0, 67, 55, 0.2);
+  -webkit-text-fill-color: transparent;
+  font-size: 100px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.channel-container {
+  border-radius: 10px;
+  margin-bottom: 20px;
+  padding: 3px 5px 3px 10px;
+  width: 940px;
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+}
+
+.channel-title-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.userpic {
+  object-fit: cover;
+  width: 33px;
+  height: 33px;
+  border-radius: 100%;
+  margin-right: 0.4vw;
+
+}
+
+.channel-title {
+  font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 5px 0px;
+  /* vertical-align: middle; */
+}
+
+
+.styled-table {
+  line-height: 1.3;
+}
+
+.video-id {
+  min-width: 100px;
+  max-width: 100px;
+
+}
+
+.video-title, .video-title-all-videos {
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden; 
+}
+
+.video-title {
+  min-width: 450px;
+  max-width: 450px;
+}
+
+.video-title-all-videos {
+  min-width: 408px;
+  max-width: 408px;
+}
+
+.date-time {
+  width: 132px;
+}
+
+
+.all-videos {
+  padding: 3px 5px 3px 10px;
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+  width: 940px;
+}
+
+
+
+.userpic-near-video {
+
+  object-fit: cover;
+  width: 35px;
+  height: 35px;
+  /* object-position: 25% 25%; */
+  border-radius: 100%;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+
+.raw-date-time-container {
+  width: 100px;
+}
+
+.raw-date-time {
+  display: none;
+}
+
+
+.duration { 
+  width: 60px;
+  text-align: center;
+}
+
+
+.video-thumbnail {
+  width: 70px; /* ширина контейнера */
+  height: 30px; /* высота контейнера */
+  object-fit: cover; /* масштабировать изображение, чтобы оно полностью заполнило контейнер */
+  vertical-align: middle;
+  border-radius: 3px;
+  border-style: solid;
+  border-color: rgba(128, 128, 128, 0.4);
+  border-width: 1px;
+}
