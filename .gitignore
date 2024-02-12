@@ -3,3 +3,5 @@ __pycache__
 *.json
 .DS_Store
 results.html
+*ipynb*
+sandbox.py

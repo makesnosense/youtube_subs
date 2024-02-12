@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test JavaScript</title>
+</head>
+<body>
+
+<p id="currentDateTime">Loading...</p>
+
+<script>
+
+  function getDelta(videoDateTimeString) {
+    const now = Date.now();
+    const videoDateTime = new Date(videoDateTimeString.slice(0, -1) + "+03:00")
+    const deltaSeconds = Math.round((now - videoDateTime) / (1000))
+
+
+    if (deltaSeconds < 60) {
+        return deltaSeconds + " seconds ago";
+    } else if (deltaSeconds < 3600) {
+        const minutes = Math.floor(deltaSeconds / 60);
+        return minutes + " minutes ago";
+    } else if (deltaSeconds < 259200) {
+        const hours = Math.floor(deltaSeconds / 3600);
+        return hours + " hours ago";
+    } else if (deltaSeconds < 604800) {
+        const days = Math.floor(deltaSeconds / 86400);
+        return days + " days ago";
+    } else if (deltaSeconds < 2592000) { // приблизительно 30 дней в месяце
+        const months = Math.floor(deltaSeconds / 2592000);
+        return months + " months ago";
+    } else {
+        const years = Math.floor(deltaSeconds / 31536000); // приблизительно 365 дней в году
+        return years + " years ago";
+    }
+}
+
+  // Получаем текущую дату и время и выводим их на страницу
+  const video_date_time_str = '2024-02-10T11:41:36Z'
+
+  const currentDateTime = getDelta(video_date_time_str);
+  
+  document.getElementById('currentDateTime').innerText = currentDateTime;
+</script>
+
+</body>
+</html>
