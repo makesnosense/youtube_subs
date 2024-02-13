@@ -1,4 +1,3 @@
-
 from jinja2 import Environment, FileSystemLoader
 from youtube_handler import ChannelData
 import json
@@ -15,15 +14,12 @@ results_filename = "results.html"
 
 channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g','UCzaqqlriSjVyc795m86GVyg', 'UCIPvzknZ9Mulkh1eOY7ru3g', 'UCWAIvx2yYLK_xTYD4F2mUNw', 'UC27xVq5UM3j7hM58R3ormpQ', 'UC7GcUuO8Z8OBWvJLtQ4d3Sw']
 #channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g']
-# are = ChannelData('UCjWy2g76QZf7QLEwx4cB46g')
-# lat = ChannelData('UCzaqqlriSjVyc795m86GVyg')
 
+# channels = [ChannelData(id, 10).videos_data for id in channel_ids]
 
-channels = [ChannelData(id, 50).videos_data for id in channel_ids]
-
-pass
-with open('data.json', 'w') as f:
-    json.dump(channels, f)
+# pass
+# with open('data.json', 'w') as f:
+#     json.dump(channels, f)
 
 with open('data.json', 'r') as f:
     channels = json.load(f)

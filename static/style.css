@@ -8,30 +8,37 @@ body {
   }
 
 .pretty-title {
-  font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
-  font-weight: 900;
-  /* background: linear-gradient(135deg, #A8E6CF 0%, #FFD3B6 100%); */
-  background: rgb(2,0,36);
-  background: linear-gradient(130deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 6%, rgba(0,212,255,1) 100%);
-
-
+  display: inline-block;
+  font-family: system-ui;
+  font-style: italic;
+  font-weight: 100;
+  font-size: 90px;
+  background: rgb(255,81,184);
+  background: linear-gradient(180deg, rgba(255,81,184,1) 0%, rgba(0,96,210,1) 60%);
   -webkit-text-stroke: 1px rgba(0, 67, 55, 0.2);
   -webkit-text-fill-color: transparent;
-  font-size: 100px;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-top: 0;
-  margin-bottom: 0;
+  margin-left: 5px;
+  margin-bottom: 25px;
+  margin-top: 10px;
+}
+
+
+.channel-container, .all-videos {
+  padding: 3px 5px 3px 10px;
+  border-radius: 15px;
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 }
 
 .channel-container {
-  border-radius: 10px;
   margin-bottom: 20px;
-  padding: 3px 5px 3px 10px;
   width: 940px;
-  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 }
+
+
+
 
 .channel-title-container {
   display: flex;
@@ -99,7 +106,6 @@ body {
 
 
 .userpic-near-video {
-
   object-fit: cover;
   width: 35px;
   height: 35px;
