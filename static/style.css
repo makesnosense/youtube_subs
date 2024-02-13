@@ -33,6 +33,14 @@ body {
   box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 }
 
+
+
+
+
+
+
+
+
 .channel-container {
   margin-bottom: 20px;
   width: 940px;
@@ -97,25 +105,6 @@ body {
   width: 132px;
 }
 
-
-.all-videos {
-  padding: 3px 5px 3px 10px;
-  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
-  width: 940px;
-}
-
-
-
-.userpic-near-video {
-  object-fit: cover;
-  width: 35px;
-  height: 35px;
-  /* object-position: 25% 25%; */
-  border-radius: 100%;
-  vertical-align: middle;
-  margin-right: 3px;
-}
-
 .raw-date-time-container {
   width: 100px;
 }
@@ -124,12 +113,10 @@ body {
   display: none;
 }
 
-
 .duration { 
   width: 60px;
   text-align: center;
 }
-
 
 .video-thumbnail {
   width: 70px; /* ширина контейнера */
@@ -141,3 +128,22 @@ body {
   border-color: rgba(128, 128, 128, 0.4);
   border-width: 1px;
 }
+
+.all-videos {
+  width: 940px;
+}
+
+.userpic-near-video {
+  object-fit: cover;
+  width: 35px;
+  height: 35px;
+  /* object-position: 25% 25%; */
+  border-radius: 100%;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+
+
+
+
+
