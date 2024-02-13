@@ -3,26 +3,21 @@ from youtube_handler import ChannelData
 import json
 
 
-environment = Environment(loader=FileSystemLoader("templates/"))
-template = environment.get_template("output.html")
+DOWNLOAD_NEW = True
 
 
-
-results_filename = "results.html"
-
-#channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g','UCzaqqlriSjVyc795m86GVyg', 'UCIPvzknZ9Mulkh1eOY7ru3g','UCBu_DN7d4vBaoLR5Gji-ZJQ']
-
-channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g','UCzaqqlriSjVyc795m86GVyg', 'UCIPvzknZ9Mulkh1eOY7ru3g', 'UCWAIvx2yYLK_xTYD4F2mUNw', 'UC27xVq5UM3j7hM58R3ormpQ', 'UC7GcUuO8Z8OBWvJLtQ4d3Sw']
-#channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g']
-
-# channels = [ChannelData(id, 10).videos_data for id in channel_ids]
-
-# pass
-# with open('data.json', 'w') as f:
-#     json.dump(channels, f)
-
-with open('data.json', 'r') as f:
-    channels = json.load(f)
+if DOWNLOAD_NEW:
+    #channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g','UCzaqqlriSjVyc795m86GVyg', 'UCIPvzknZ9Mulkh1eOY7ru3g','UCBu_DN7d4vBaoLR5Gji-ZJQ']
+    #channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g']
+    channel_ids = ['UCjWy2g76QZf7QLEwx4cB46g','UCzaqqlriSjVyc795m86GVyg', 'UCIPvzknZ9Mulkh1eOY7ru3g', 'UCWAIvx2yYLK_xTYD4F2mUNw', 
+                   'UC27xVq5UM3j7hM58R3ormpQ', 'UC7GcUuO8Z8OBWvJLtQ4d3Sw','UCyNtlmLB73-7gtlBz00XOQQ', 'UCh7mPzLUaRZ66CWUpEuiogw',
+                   'UCrONijeYeTyDolDXxOhrfXw']
+    channels = [ChannelData(id, 10).videos_data for id in channel_ids]
+    with open('data.json', 'w') as f:
+        json.dump(channels, f)
+else:
+    with open('data.json', 'r') as f:
+        channels = json.load(f)
 
 
 
@@ -34,7 +29,11 @@ for channel in channels:
 all_videos = sorted(all_videos, key=lambda item: item['raw_date_time'], reverse=True)
 
 
-pass
+
+environment = Environment(loader=FileSystemLoader("templates/"))
+template = environment.get_template("output.html")
+
+results_filename = "results.html"
 context = {
     "channels": channels,
     "all_videos": all_videos
