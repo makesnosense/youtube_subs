@@ -4,7 +4,7 @@ from urllib.request import urlopen
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from datetime import timedelta, datetime
-from time import sleep
+import time
 
 class ChannelData:
     def __init__(self, channel_id: str, videos_limit: int = 50) -> None:
@@ -76,7 +76,7 @@ class ChannelData:
     def _fetch_50_uploads(self):
         request_url = self._get_playlist_items_request_url(self._uploads_playlist_id, self._uploads_next_page_token)
         with urlopen(request_url) as response:
-            sleep(1)
+            time.sleep(1)
             playlist_data = json.load(response)
         self._videos_ids.extend([i['contentDetails']['videoId'] for i in playlist_data['items'] if i['contentDetails']['videoId'] not in self._shorts_ids])
         self._unfetched_uploads_ids_left = playlist_data['pageInfo']['totalResults'] - (len(self._shorts_ids) + len(self._videos_ids))

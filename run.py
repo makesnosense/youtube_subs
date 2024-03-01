@@ -32,6 +32,7 @@ context = {
     "all_videos": all_videos
     }
 
+results_filename = "results.html"
 #writing html template
 with open(results_filename, mode="w", encoding="utf-8") as results:
     results.write(template.render(context))
