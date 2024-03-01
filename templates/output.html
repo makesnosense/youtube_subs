@@ -10,7 +10,8 @@
 </head>
 
 <body>
-<h1 class="pretty-title">Subs</h1>
+<!-- <h1 class="pretty-title">Subs</h1> -->
+<h1 class="pretty-title">Ютуб сабскрипшнс</h1>
   {% for channel in channels%}
   <div class='channel-container'>
   <div class='channel-title-container'>
@@ -28,7 +29,7 @@
         <td class="raw-date-time-container">
           <span class="raw-date-time">{{ video['raw_date_time'] }}</span>
         </td>
-        <td class="duration">{{ video['duration']}} min.</td>
+        <td class="duration">{% if video['duration'] != 0 %}{{ video['duration'] }} min.{% endif %}</td>
         <td><img class="video-thumbnail" src="{{ video['video_thumbnails']['default']['url'] }}"></img></td>
       </tr>
     {% endfor %}
@@ -49,7 +50,7 @@
       <td class="raw-date-time-container">
         <span class="raw-date-time">{{ video['raw_date_time'] }}</span>
       </td>
-      <td class="duration">{{ video['duration']}} min.</td>
+      <td class="duration">{% if video['duration'] != 0 %}{{ video['duration']}} min.{% endif %}</td>
       <td><img class="video-thumbnail" src="{{ video['video_thumbnails']['default']['url'] }}"></img></td>
 
     </tr>
@@ -71,10 +72,10 @@
   }
 
   function convertSeconds(deltaSeconds) {
-      const absDeltaSeconds = Math.abs(deltaSeconds) 
+      const absDeltaSeconds = Math.abs(deltaSeconds)
       if (absDeltaSeconds < 60) {
             return deltaSeconds + " seconds";
-        } else if (absDeltaSeconds < 3600) {
+        } else if (absDeltaSeconds < 7200) {
             const minutes = Math.floor(absDeltaSeconds / 60);
             return minutes + " minutes";
         } else if (absDeltaSeconds < 259200) { //up to 3 days
@@ -94,7 +95,6 @@
             return years + " years";
         }
     }
-
 
   function applyDelta() {
     var timestampElements = document.querySelectorAll('.raw-date-time');
