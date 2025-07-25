@@ -11,7 +11,7 @@
 
 <body>
 <!-- <h1 class="pretty-title">Subs</h1> -->
-<h1 class="pretty-title">Ютуб сабскрипшнс</h1>
+<h1 class="pretty-title">YouTube subscriptions</h1>
   {% for channel in channels%}
   <div class='channel-container'>
   <div class='channel-title-container'>
@@ -62,8 +62,11 @@
 
   function getDelta(videoDateTimeString) {
     const now = Date.now();
-    const videoDateTime = new Date(videoDateTimeString.slice(0, -1) + "+03:00")
-    const deltaSeconds = Math.round((now - videoDateTime) / (1000))
+    const timezoneOffsetInMinutes = new Date().getTimezoneOffset();
+    const correctedNow = now + timezoneOffsetInMinutes * 60000;
+
+    const videoDateTime = new Date(videoDateTimeString.slice(0, -1))
+    const deltaSeconds = Math.round((correctedNow - videoDateTime) / (1000))
     if (deltaSeconds <= 0) {
       return "in " + convertSeconds(deltaSeconds);
     } else {
