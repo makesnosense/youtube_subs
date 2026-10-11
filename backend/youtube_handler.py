@@ -151,40 +151,4 @@ class ChannelData:
         
         return timedelta(hours=hours, minutes=minutes, seconds=seconds)
 
-# are = ChannelData('UCjWy2g76QZf7QLEwx4cB46g', 10)
-
-#are = ChannelData('UCL1vh3zWuqy_HMVfoKb1Qcw')    
-
-
-
-pass
-
-# channel_data['items'][0]
-#res = requests.get("https://youtu.be/4xDzrJKXOOY")
-
-#res = requests.get(f"https://youtube.googleapis.com/youtube/v3/search?part=snippet&channelId=UCS4aVDaOvIK0-3voQv49pKQ&maxResults=50&order=date&safeSearch=none&key={tk}")
-
-#playlists = requests.get(f"https://www.googleapis.com/youtube/v3/channels?forUsername=arestovych&key={tk}&part=contentDetails")
-
-#pd.DataFrame.from_records([i['snippet'] for i in res.json()['items']])
-# soup = BeautifulSoup(res.content, 'html.parser')
-
-pass
-
-
-
-#streams = streamlink.streams("https://youtu.be/4xDzrJKXOOY")
-
-#streams = streamlink.streams("https://youtu.be/ioB1iXgsQXQ")
-
-# pattern = re.compile(r'"hlsManifestUrl":"([^"]*)"')
-
-# pass
-# # a_stream = streams['best']
-
-# sys.open(['/Applications/VLC.app/contents/MacOS/vlc', a_stream.url])
-# pass
-
-# os.system('streamlink https://youtu.be/4xDzrJKXOOY best')
-# pass ÆÆÚÆ¿¿˘Ú 
 
