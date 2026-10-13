@@ -1,4 +1,6 @@
 *.txt
+.env
+.env.*
 __pycache__
 .venv/
 .ruff_cache/

@@ -3,6 +3,7 @@ name = "your-subs"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "environs>=15.2.0",
     "fastapi>=0.143.0",
     "jinja2>=3.1.6",
     "uvicorn>=0.54.0",
