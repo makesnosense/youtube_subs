@@ -1,7 +1,8 @@
-from jinja2 import Environment, FileSystemLoader
-from youtube_handler import ChannelData
 import json
 
+from jinja2 import Environment, FileSystemLoader
+
+from app.youtube_handler import ChannelData
 
 DOWNLOAD_NEW = True
 
