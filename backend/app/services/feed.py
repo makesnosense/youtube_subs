@@ -1,8 +1,27 @@
+from itertools import batched
+from typing import Any
+
 import httpx
 
 from app.youtube_client import YouTubeClient
 
 MAX_UPLOAD_PAGES = 51
+MAX_VIDEO_IDS_PER_REQUEST = 50
+
+
+async def get_channel_videos(
+    youtube: YouTubeClient,
+    channel_id: str,
+    videos_limit: int,
+) -> list[dict[str, Any]]:
+    video_ids = await get_channel_video_ids(youtube, channel_id, videos_limit)
+    channel_videos = []
+
+    for batch in batched(video_ids, MAX_VIDEO_IDS_PER_REQUEST):
+        batch_videos = await youtube.get_video_details(list(batch))
+        channel_videos.extend(batch_videos)
+
+    return channel_videos
 
 
 async def get_channel_video_ids(

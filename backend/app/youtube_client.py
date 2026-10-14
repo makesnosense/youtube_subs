@@ -41,7 +41,7 @@ class YouTubeClient:
 
         return await self._get("playlistItems", params)
 
-    async def get_videos(self, video_ids: list[str]) -> list[dict[str, Any]]:
+    async def get_video_details(self, video_ids: list[str]) -> list[dict[str, Any]]:
         if not video_ids:
             return []
 
