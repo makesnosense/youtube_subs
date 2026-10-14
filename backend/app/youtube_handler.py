@@ -1,12 +1,12 @@
 import json
-import re
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
 from app.settings import get_youtube_api_key
+from app.utils.duration import parse_duration
 
 
 class ChannelData:
@@ -121,7 +121,7 @@ class ChannelData:
                         "video_thumbnails": item["snippet"]["thumbnails"],
                         "publishedAt": item["snippet"]["publishedAt"],
                         "liveBroadcastContent": item["snippet"]["liveBroadcastContent"],
-                        "duration": int(self.parse_duration(item["contentDetails"]["duration"]).total_seconds() // 60),
+                        "duration": int(parse_duration(item["contentDetails"]["duration"]).total_seconds() // 60),
                         "scheduledStartTime": item.get("liveStreamingDetails", {}).get("scheduledStartTime", {}),
                     }
 
@@ -149,16 +149,3 @@ class ChannelData:
     def chunks(lst, n):
         for i in range(0, len(lst), n):
             yield lst[i : i + n]
-
-    @staticmethod
-    def parse_duration(duration):
-        if duration == "P0D":
-            return timedelta(days=0)
-        pattern = re.compile(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
-        match = pattern.match(duration)
-
-        hours = int(match.group(1)) if match.group(1) else 0
-        minutes = int(match.group(2)) if match.group(2) else 0
-        seconds = int(match.group(3)) if match.group(3) else 0
-
-        return timedelta(hours=hours, minutes=minutes, seconds=seconds)
