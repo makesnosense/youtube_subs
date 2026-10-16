@@ -2,6 +2,8 @@ from typing import Any
 
 import httpx
 
+from app.schemas.youtube import YouTubeChannelInfo, YouTubeListResponse, YouTubePlaylistPage, YouTubeVideo
+
 
 def create_youtube_http_client(api_key: str) -> httpx.AsyncClient:
     return httpx.AsyncClient(
@@ -21,16 +23,15 @@ class YouTubeClient:
         data: dict[str, Any] = response.json()
         return data
 
-    async def get_channel_info(self, channel_id: str) -> dict[str, Any] | None:
+    async def get_channel_info(self, channel_id: str) -> YouTubeChannelInfo | None:
         data = await self._get("channels", {"part": "snippet", "id": channel_id})
-        channels = data.get("items", [])
-        if not channels:
+        channels = YouTubeListResponse[YouTubeChannelInfo].model_validate(data)
+        if not channels.items:
             return None
 
-        snippet: dict[str, Any] = channels[0]["snippet"]
-        return snippet
+        return channels.items[0]
 
-    async def get_playlist_page(self, playlist_id: str, page_token: str | None = None) -> dict[str, Any]:
+    async def get_playlist_page(self, playlist_id: str, page_token: str | None = None) -> YouTubePlaylistPage:
         params = {
             "part": "contentDetails",
             "playlistId": playlist_id,
@@ -39,9 +40,10 @@ class YouTubeClient:
         if page_token:
             params["pageToken"] = page_token
 
-        return await self._get("playlistItems", params)
+        data = await self._get("playlistItems", params)
+        return YouTubePlaylistPage.model_validate(data)
 
-    async def get_video_details(self, video_ids: list[str]) -> list[dict[str, Any]]:
+    async def get_video_details(self, video_ids: list[str]) -> list[YouTubeVideo]:
         if not video_ids:
             return []
 
@@ -52,5 +54,5 @@ class YouTubeClient:
             "videos",
             {"part": "contentDetails,snippet,liveStreamingDetails", "id": ",".join(video_ids)},
         )
-        videos: list[dict[str, Any]] = data.get("items", [])
-        return videos
+        videos = YouTubeListResponse[YouTubeVideo].model_validate(data)
+        return videos.items
