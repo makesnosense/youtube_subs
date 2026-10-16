@@ -1,3 +1,5 @@
+import asyncio
+from datetime import UTC, datetime
 from itertools import batched
 
 import httpx
@@ -8,6 +10,40 @@ from app.youtube_client import YouTubeClient
 
 MAX_UPLOAD_PAGES = 51
 MAX_VIDEO_IDS_PER_REQUEST = 50
+MAX_CONCURRENT_CHANNELS = 3
+
+
+async def get_feed(
+    youtube: YouTubeClient,
+    channel_ids: list[str],
+    videos_per_channel: int,
+) -> list[FeedVideo]:
+    channel_slots = asyncio.Semaphore(MAX_CONCURRENT_CHANNELS)
+    channel_tasks = []
+    async with asyncio.TaskGroup() as group:
+        for channel_id in channel_ids:
+            channel_fetch = _fetch_channel_when_available(youtube, channel_id, videos_per_channel, channel_slots)
+            channel_tasks.append(group.create_task(channel_fetch))
+
+    videos = [video for task in channel_tasks for video in task.result()]
+    now = datetime.now(UTC)
+    return sorted(videos, key=lambda video: _get_feed_time(video, now), reverse=True)
+
+
+async def _fetch_channel_when_available(
+    youtube: YouTubeClient,
+    channel_id: str,
+    videos_limit: int,
+    channel_slots: asyncio.Semaphore,
+) -> list[FeedVideo]:
+    async with channel_slots:
+        return await get_channel_videos(youtube, channel_id, videos_limit)
+
+
+def _get_feed_time(video: FeedVideo, now: datetime) -> datetime:
+    if video.scheduled_start_time is not None and video.scheduled_start_time > now:
+        return video.scheduled_start_time
+    return video.published_at
 
 
 async def get_channel_videos(
