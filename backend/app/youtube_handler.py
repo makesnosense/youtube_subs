@@ -1,12 +1,15 @@
 import json
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
+from pydantic import TypeAdapter
+
 from app.settings import get_youtube_api_key
-from app.utils.duration import parse_duration
+
+_duration_adapter = TypeAdapter(timedelta)
 
 
 class ChannelData:
@@ -114,6 +117,7 @@ class ChannelData:
             with urlopen(request_url) as response:
                 video_details_data = json.load(response)
                 for item in video_details_data.get("items", []):
+                    duration = _duration_adapter.validate_python(item["contentDetails"]["duration"])
                     yield {
                         "id": item["id"],
                         "channelTitle": item["snippet"]["channelTitle"],
@@ -121,7 +125,7 @@ class ChannelData:
                         "video_thumbnails": item["snippet"]["thumbnails"],
                         "publishedAt": item["snippet"]["publishedAt"],
                         "liveBroadcastContent": item["snippet"]["liveBroadcastContent"],
-                        "duration": int(parse_duration(item["contentDetails"]["duration"]).total_seconds() // 60),
+                        "duration": int(duration.total_seconds() // 60),
                         "scheduledStartTime": item.get("liveStreamingDetails", {}).get("scheduledStartTime", {}),
                     }
 

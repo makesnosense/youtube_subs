@@ -21,7 +21,7 @@ class YouTubeClient:
         data: dict[str, Any] = response.json()
         return data
 
-    async def get_channel(self, channel_id: str) -> dict[str, Any] | None:
+    async def get_channel_info(self, channel_id: str) -> dict[str, Any] | None:
         data = await self._get("channels", {"part": "snippet", "id": channel_id})
         channels = data.get("items", [])
         if not channels:
