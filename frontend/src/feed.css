@@ -1,0 +1,143 @@
+body {
+  margin: 0;
+  color: #19212c;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 20px 36px;
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 22px;
+}
+
+.pretty-title {
+  margin: 0;
+}
+
+.pretty-title img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.refresh-time {
+  margin: 0 0 0 auto;
+  text-align: right;
+  color: #576474;
+}
+
+.all-videos {
+  width: auto;
+  padding: 0;
+  box-shadow: none;
+}
+
+.styled-table {
+  --row-inset: 10px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.styled-table td {
+  padding: 10px var(--row-inset);
+}
+
+.styled-table tr + tr {
+  background: linear-gradient(#e6e9ed, #e6e9ed) center top / calc(100% - 2 * var(--row-inset)) 1px no-repeat;
+}
+
+.preview {
+  width: 120px;
+}
+
+.video-thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.video-title-all-videos {
+  min-width: 0;
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.video-title-all-videos a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.video-title-all-videos a:hover {
+  text-decoration: underline;
+}
+
+.video-title-all-videos .channel-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #576474;
+}
+
+.userpic-near-video {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+}
+
+.date-time,
+.duration {
+  font-size: 13px;
+  color: #576474;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+  main {
+    padding: 12px;
+  }
+
+  .styled-table {
+    --row-inset: 8px;
+  }
+
+  .styled-table tr {
+    display: grid;
+    grid-template-columns: 30% 1fr auto;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 12px var(--row-inset);
+  }
+
+  .styled-table td {
+    width: auto;
+    padding: 0;
+  }
+
+  .preview {
+    grid-row: span 2;
+  }
+
+  .video-title-all-videos {
+    grid-column: span 2;
+  }
+
+  .date-time,
+  .duration {
+    font-size: 12px;
+  }
+}
