@@ -11,3 +11,8 @@ class FeedVideo(BaseModel):
     published_at: AwareDatetime
     scheduled_start_time: AwareDatetime | None = None
     duration_seconds: int | None = Field(default=None, ge=0)
+
+
+class FeedResponse(BaseModel):
+    last_refreshed_at: AwareDatetime | None
+    videos: list[FeedVideo]
