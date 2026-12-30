@@ -1,5 +1,5 @@
 <br/><br/>
-<img src="frontend/src/your-subs.svg" alt="YourSubs" width="210" height="40"/>
+<img src=".github/header.svg" alt="YourSubs" width="210" height="40"/>
 <br/><br/><br/>
 
 **Pre-selected list of YouTube channels in one feed, without the Shorts.**
