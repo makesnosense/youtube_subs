@@ -49,13 +49,11 @@ export default function App() {
             <p role="status">Waiting for the first feed refresh.</p>
           )}
           {feed.videos.length > 0 ? (
-            <div className="all-videos">
-              <table className="styled-table" aria-label="Subscription videos">
-                <tbody>
-                  {feed.videos.map(video => <VideoRow key={video.id} video={video} />)}
-                </tbody>
-              </table>
-            </div>
+            <table className="styled-table" aria-label="Subscription videos">
+              <tbody>
+                {feed.videos.map(video => <VideoRow key={video.id} video={video} />)}
+              </tbody>
+            </table>
           ) : feed.last_refreshed_at && <p>No videos found.</p>}
         </>
       )}

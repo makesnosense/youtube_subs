@@ -1,5 +1,18 @@
+import type { SyntheticEvent } from 'react'
 import type { FeedVideo } from './feed'
 import { formatRelativeTime } from './formatRelativeTime'
+
+function handleAvatarError(event: SyntheticEvent<HTMLImageElement>) {
+  const avatar = event.currentTarget
+  const url = new URL(avatar.src)
+  if (url.hostname === 'yt3.ggpht.com') {
+    url.hostname = 'yt3.googleusercontent.com'
+    avatar.src = url.href
+    return
+  }
+
+  avatar.hidden = true
+}
 
 function formatDuration(seconds: number) {
   const hours = Math.floor(seconds / 3600)
@@ -28,7 +41,14 @@ export function VideoRow({ video }: { video: FeedVideo }) {
       <td className="video-title-all-videos">
         <a href={watchUrl}>{video.title}</a>
         <a className="channel-link" href={`https://www.youtube.com/channel/${video.channel_id}`}>
-          <img className="userpic-near-video" src={video.channel_thumbnail_url} alt="" loading="lazy" />
+          <img
+            key={video.channel_thumbnail_url}
+            className="userpic-near-video"
+            src={video.channel_thumbnail_url}
+            alt=""
+            loading="lazy"
+            onError={handleAvatarError}
+          />
           {video.channel_title}
         </a>
       </td>
