@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from datetime import UTC, datetime
-from os import fstat
+from os import environ, fstat
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import time
@@ -18,7 +18,7 @@ router = APIRouter()
 logger = logging.getLogger(__name__)
 
 REFRESH_INTERVAL_SECONDS = 60 * 60
-FEED_FILE = BACKEND_DIR / "feed.json"
+FEED_FILE = Path(environ.get("FEED_DIR", BACKEND_DIR)) / "feed.json"
 feed_adapter = TypeAdapter(list[FeedVideo])
 
 
@@ -61,7 +61,7 @@ async def _refresh_feed(youtube: YouTubeClient) -> None:
 
 
 def _save_feed(videos: list[FeedVideo]) -> None:
-    with TemporaryDirectory(dir=BACKEND_DIR) as directory:
+    with TemporaryDirectory(dir=FEED_FILE.parent) as directory:
         temporary_file = Path(directory) / "feed.json"
         temporary_file.write_bytes(feed_adapter.dump_json(videos))
         temporary_file.replace(FEED_FILE)

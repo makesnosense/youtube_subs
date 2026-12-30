@@ -1,0 +1,45 @@
+name: yoursubs
+
+services:
+  backend:
+    build:
+      context: ../../backend
+    env_file: .env
+    init: true
+    restart: unless-stopped
+    environment:
+      FEED_DIR: /data
+    volumes:
+      - feed:/data
+      - type: bind
+        source: ../../backend/channels_list.txt
+        target: /app/channels_list.txt
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      web:
+        aliases:
+          - yoursubs-backend
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -c
+        - |
+          import json
+          from urllib.request import urlopen
+          with urlopen("http://127.0.0.1:8000/api/feed", timeout=4) as response:
+              if not json.load(response)["last_refreshed_at"]:
+                  raise SystemExit("Waiting for the first feed refresh")
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 3
+
+volumes:
+  feed:
+
+networks:
+  web:
+    external: true
